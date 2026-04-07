@@ -32,15 +32,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!isLoggedIn && pathname !== "/") {
       router.replace("/");
     }
-    if (isLoggedIn && pathname === "/") {
-      router.replace("/wordpress");
-    }
   }, [isLoggedIn, checked, pathname, router]);
 
   function login() {
     localStorage.setItem("uc_auth", "true");
     setIsLoggedIn(true);
-    router.push("/wordpress");
   }
 
   function logout() {
